@@ -1,0 +1,94 @@
+---
+import { profile } from '../data/profile';
+---
+
+<section
+  id="habilidades"
+  aria-labelledby="skills-heading"
+  class="relative px-4 py-14 sm:px-6 sm:py-20"
+>
+  <div class="mx-auto max-w-5xl space-y-14">
+    <!-- Bloque 1: Competencias técnicas (tarjetas #f3f4fc con borde #dfe3ee como tech-card) -->
+    <div class="space-y-8">
+      <div data-reveal class="flex items-center gap-3">
+        <span
+          aria-hidden="true"
+          class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cv-primary text-white"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 18l6-6-6-6M8 6l-6 6 6 6" />
+          </svg>
+        </span>
+        <h2
+          id="skills-heading"
+          class="cv-section-label shrink-0 text-sm font-semibold uppercase tracking-[0.08em] text-cv-primary sm:text-base"
+        >
+          Competencias técnicas
+        </h2>
+        <span aria-hidden="true" class="h-px flex-1 bg-cv-hair"></span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          profile.skills.map((group) => (
+            <article
+              data-reveal
+              class="relative flex flex-col justify-between overflow-hidden rounded-lg border border-cv-hair bg-cv-soft p-5 transition hover:border-cv-primary/40"
+            >
+              <div>
+                <h3 class="text-sm font-semibold text-cv-primary sm:text-base">
+                  {group.category}
+                </h3>
+                <p class="mt-1.5 text-xs leading-relaxed font-light text-cv-muted sm:text-sm">
+                  {group.description}
+                </p>
+              </div>
+
+              <p class="mt-4 text-sm leading-relaxed font-normal text-cv-ink">
+                {group.items.join(' · ')}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Bloque 2: Habilidades personales y liderazgo (borde izquierdo #7d85de como personal-card) -->
+    <div class="space-y-8">
+      <div data-reveal class="flex items-center gap-3">
+        <span
+          aria-hidden="true"
+          class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cv-primary text-white"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+        </span>
+        <h3 class="cv-section-label shrink-0 text-sm font-semibold uppercase tracking-[0.08em] text-cv-primary sm:text-base">
+          Habilidades personales y liderazgo
+        </h3>
+        <span aria-hidden="true" class="h-px flex-1 bg-cv-hair"></span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        {
+          profile.leadership.map((item) => (
+            <article
+              data-reveal
+              class="border-l-2 border-cv-primary-accent py-1 pl-4"
+            >
+              <h4 class="text-sm font-semibold text-cv-ink sm:text-base">
+                {item.title}
+              </h4>
+              <p class="mt-1.5 text-sm leading-relaxed font-light text-cv-muted">
+                {item.description}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
